@@ -752,6 +752,50 @@ p{ margin:0; }
 #galeria{ padding-bottom:clamp(3rem, 6vw, 5rem); }
 #galeria + #info{ padding-top:clamp(3rem, 6vw, 5rem); border-top:1px solid var(--linea); }
 @media (max-width: 440px){ .choice label{ font-size:.8rem; padding:.4rem .3rem; } }
+
+/* ---------- Reseñas ---------- */
+.rev-head{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2rem 3rem; align-items:end; margin-bottom:clamp(2.2rem, 5vw, 3.5rem); }
+.rev-head .section-head{ margin-bottom:0; }
+.rev-score{ display:flex; align-items:center; gap:1rem; padding:1.1rem 1.4rem; border:1px solid var(--linea); border-radius:4px; background:var(--marfil-2); }
+.rev-score b{ font-family:var(--display); font-weight:400; font-size:clamp(3.2rem, 6vw, 4.6rem); line-height:.8; color:var(--monte); }
+.rev-score > div{ display:grid; gap:.35rem; }
+.rev-count{ font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-2); }
+.rev-stars{ --r:5; display:inline-block; width:fit-content; font-size:1rem; letter-spacing:.12em; line-height:1;
+  background:linear-gradient(90deg, #C9973A calc(var(--r) / 5 * 100%), var(--linea) 0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.rev-stars--lg{ font-size:1.35rem; }
+.rev-viewport{ position:relative; }
+.rev-track{ display:grid; grid-auto-flow:column; grid-auto-columns:min(86%, 370px); column-gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory;
+  scrollbar-width:none; padding:.3rem .2rem 1rem; margin:0 -.2rem; overscroll-behavior-x:contain; }
+.rev-track::-webkit-scrollbar{ display:none; }
+.rev-card{ scroll-snap-align:start; display:flex; flex-direction:column; gap:.9rem; padding:clamp(1.3rem, 3vw, 1.7rem); background:#FBF9F3;
+  border:1px solid var(--linea); border-radius:4px; min-width:0; position:relative;
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s ease; }
+.rev-card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px -24px rgba(22,35,27,.35); border-color:var(--arena-2); }
+.rev-card::before{ content:'\201C'; position:absolute; right:1.1rem; top:.3rem; font-family:var(--display); font-size:4.5rem; line-height:1; color:var(--arena-2); opacity:.6; pointer-events:none; }
+.motion .rev-card{ opacity:0; translate:0 26px; transition:opacity .8s ease calc(min(var(--n), 3) * 110ms), translate 1s var(--ease) calc(min(var(--n), 3) * 110ms), transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s ease; }
+.motion .rev-track.is-in .rev-card{ opacity:1; translate:0 0; }
+.rev-card header{ display:flex; align-items:center; gap:.75rem; padding-right:2.2rem; min-width:0; }
+.rev-ini{ width:42px; height:42px; border-radius:50%; flex:0 0 42px; display:grid; place-items:center; font-family:var(--display); font-size:1.3rem; color:var(--marfil); background:var(--oliva); }
+.rev-card:nth-child(3n+2) .rev-ini{ background:var(--corteza); }
+.rev-card:nth-child(3n) .rev-ini{ background:var(--monte); }
+.rev-card header div{ display:grid; min-width:0; }
+.rev-name{ font-weight:600; color:var(--tinta); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rev-card header small{ font-size:.8rem; color:var(--tinta-2); }
+.rev-text{ color:var(--tinta-2); font-size:.95rem; line-height:1.6; flex:1; white-space:pre-line; }
+.rev-cfoot{ display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-top:.9rem; border-top:1px solid var(--linea); }
+.rev-g{ font-family:var(--mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-2); }
+.rev-more{ font-size:.85rem; font-weight:600; color:var(--oliva); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.rev-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem 1.5rem; margin-top:1.4rem; }
+.rev-nav{ display:flex; align-items:center; gap:.5rem; }
+.rev-progress{ position:relative; width:clamp(80px, 12vw, 160px); height:2px; background:var(--linea); margin-left:.6rem; overflow:hidden; border-radius:2px; }
+.rev-progress i{ position:absolute; inset:0; background:var(--oliva); transform-origin:left; transform:scaleX(var(--p, 0)); transition:transform .4s var(--ease); }
+.rev-actions{ display:flex; flex-wrap:wrap; gap:.6rem; margin-left:auto; }
+@media (max-width: 760px){
+  .rev-head{ grid-template-columns:1fr; align-items:start; }
+  .rev-score{ justify-self:start; }
+  .rev-actions{ margin-left:0; width:100%; }
+  .rev-actions .btn{ flex:1 1 220px; justify-content:center; }
+}
 </style>
 </head>
 <body>
@@ -1111,6 +1155,40 @@ p{ margin:0; }
 </section>
 
 
+<!-- ======================= RESEÑAS ======================= -->
+<!-- Reseñas reales de la ficha de Google Maps del complejo. Para sumar o cambiar: CONFIG.resenas, al final del archivo. -->
+<section class="section" id="resenas" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="section-head">
+        <span class="label" data-reveal>Reseñas en Google</span>
+        <h2 id="rev-title" data-split>Lo que dicen <em>nuestros huéspedes</em>.</h2>
+      </div>
+      <div class="rev-score" data-reveal>
+        <b id="revRating">4,6</b>
+        <div>
+          <span class="rev-stars rev-stars--lg" id="revStars" style="--r:4.6" role="img" aria-label="4,6 de 5 estrellas">★★★★★</span>
+          <span class="rev-count" id="revCount">131 reseñas en Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="rev-viewport" id="revViewport">
+      <div class="rev-track" id="revTrack" role="list" aria-label="Reseñas de huéspedes"></div>
+    </div>
+    <div class="rev-foot">
+      <div class="rev-nav">
+        <button class="icon-btn icon-btn--dark" type="button" id="revPrev" aria-label="Reseña anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="icon-btn icon-btn--dark" type="button" id="revNext" aria-label="Reseña siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <span class="rev-progress" aria-hidden="true"><i id="revBar"></i></span>
+      </div>
+      <div class="rev-actions">
+        <a class="btn btn--ghost-dark" id="revAll" href="https://www.google.com/maps/place/?q=place_id:ChIJrTMC2eGjrZURGaPB-VtYMTA" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+        <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJrTMC2eGjrZURGaPB-VtYMTA" target="_blank" rel="noopener">Dejar una reseña</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= TARIFAS Y CONDICIONES ======================= -->
 <!-- Información oficial del complejo. Los valores por noche se cargan en CONFIG.tarifas (al final del archivo). -->
 <section class="section bungalows" id="info" aria-labelledby="info-title">
@@ -1271,6 +1349,31 @@ const CONFIG = {
   },
   capacidad: { bungalow: 4, bungalowMax: 5, casa: 10 },
   minNochesCasa: 2,
+  /* RESEÑAS (copiadas tal cual de Google Maps). fecha = año-mes aproximado; la web calcula sola "hace X meses".
+     cortada: true = en Google sigue el texto; se muestra "…" y un link para leerla completa.
+     Para sumar una: copiá una línea y cambiá los datos. Actualizá también calificacion y total. */
+  resenas: {
+    calificacion: 4.6,
+    total: 131,
+    lista: [
+      { nombre: 'Larisa Mouton', guia: true, estrellas: 5, fecha: '2026-03', cortada: true,
+        texto: 'Excelente experiencia. Complejo homologado, alejado del centro que lo hace ideal para descansar. Despensa completa a pocos metros. Los dueños dispuestos para cualquier necesidad o inquietud en la estadía. Pileta impecable y cercada' },
+      { nombre: 'Horacio Martin Morello', guia: true, estrellas: 5, fecha: '2026-03',
+        texto: 'Muy lindo lugar. Sencillo. Pero muy completo. La administración muy amable y atenta. Recomendable para descansar.' },
+      { nombre: 'Sabrina Monges', guia: true, estrellas: 5, fecha: '2026-02', cortada: true,
+        texto: 'Excelente experiencia en el Complejo Cumelén. Queremos destacar la prolijidad y limpieza tanto del predio como de los bungalows, todo se encuentra en perfectas condiciones' },
+      { nombre: 'Ezequiel Paredes', estrellas: 5, fecha: '2026-03',
+        texto: 'Muy buen lugar para disfrutar en familia si querés desconectar es el lugar indicado\nHernan es muy amable te atiende de diez.' },
+      { nombre: 'Marisa Guerra', estrellas: 5, fecha: '2025-12',
+        texto: 'Estuvimos una semana. Destaco la atención. Lo cómodo de las camas. Dan ropa blancA en condiciones. Sector de quincho y parrillas. Tranquilidad y canto de pájaros todo el día. Pileta limpia y segura.' },
+      { nombre: 'Juan Manuel Veiras', guia: true, estrellas: 5, fecha: '2025-10', cortada: true,
+        texto: 'Hermoso lugar!! Los colchones cómodos para descansar bien, el aire acondicionado y los ventiladores tiran bárbaro, la pileta igual muy linda y lo mejor de todo es la predisposición de Hernán el dueño muy atento a todo y cordial. Voy a volver seguro. 👏👏👏' },
+      { nombre: 'Javier Nevarez', guia: true, estrellas: 5, fecha: '2025-10', cortada: true,
+        texto: 'Muy buen complejo a un paso de las termas de Federación, Hernán un genio que está siempre a disposición y siempre atento a las necesidades de los huéspedes. Una pileta hermosa que se limpia todos los días y parrillas con quincho' },
+      { nombre: 'Marina Schmidt', guia: true, estrellas: 5, fecha: '2025-10', cortada: true,
+        texto: 'Hermoso lugar, cómodo, muy limpio todo. La pileta un 10 para los días de calor. Hernán el dueño super atento a todo.' },
+    ],
+  },
 };
 
 /* MENSAJE PREDEFINIDO: se muestra al tocar los botones de WhatsApp e Instagram (formato WhatsApp: *negrita*, _cursiva_).
@@ -1626,6 +1729,64 @@ MEDIA.filter(m => !m.use.includes(':')).forEach(m => PHOTOS[m.use] = { src: full
     const pre2 = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { x.target.loading = 'eager'; pre2.unobserve(x.target); } }), { rootMargin: '1400px 0px' });
     $$('.ph img[loading="lazy"]').forEach(i => pre2.observe(i));
   }
+
+  /* ---------- Reseñas: carrusel que avanza solo ---------- */
+  (() => {
+    const sec = $('#resenas'), R = CONFIG.resenas; if (!sec || !R) return;
+    const track = $('#revTrack'), vp = $('#revViewport'), bar = $('#revBar'), allUrl = $('#revAll').href;
+    const fmt1 = n => Number(n).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    if (R.calificacion) { $('#revRating').textContent = fmt1(R.calificacion); $('#revStars').style.setProperty('--r', R.calificacion); $('#revStars').setAttribute('aria-label', `${fmt1(R.calificacion)} de 5 estrellas`); }
+    if (R.total) $('#revCount').textContent = `${R.total} reseñas en Google`;
+    const hace = ym => {
+      const [y, m] = String(ym).split('-').map(Number); if (!y) return '';
+      const now = new Date(), n = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - (m || 1));
+      if (n <= 0) return 'este mes'; if (n === 1) return 'hace un mes'; if (n < 12) return `hace ${n} meses`;
+      const a = Math.floor(n / 12); return a === 1 ? 'hace un año' : `hace ${a} años`;
+    };
+    R.lista.forEach((r, i) => {
+      const a = document.createElement('article'); a.className = 'rev-card'; a.setAttribute('role', 'listitem'); a.style.setProperty('--n', i);
+      a.setAttribute('aria-label', `Reseña de ${r.nombre}`);
+      const head = document.createElement('header');
+      const ini = document.createElement('span'); ini.className = 'rev-ini'; ini.setAttribute('aria-hidden', 'true'); ini.textContent = r.nombre.trim().charAt(0).toUpperCase();
+      const who = document.createElement('div');
+      const name = document.createElement('b'); name.className = 'rev-name'; name.textContent = r.nombre;
+      const meta = document.createElement('small'); meta.textContent = [r.guia ? 'Local Guide' : '', hace(r.fecha)].filter(Boolean).join(' · ');
+      who.append(name, meta); head.append(ini, who); a.appendChild(head);
+      const st = document.createElement('span'); st.className = 'rev-stars'; st.textContent = '★★★★★'; st.style.setProperty('--r', r.estrellas || 5);
+      st.setAttribute('role', 'img'); st.setAttribute('aria-label', `${r.estrellas || 5} de 5 estrellas`); a.appendChild(st);
+      const p = document.createElement('p'); p.className = 'rev-text'; p.textContent = r.texto + (r.cortada ? '…' : ''); a.appendChild(p);
+      const foot = document.createElement('div'); foot.className = 'rev-cfoot';
+      const g = document.createElement('span'); g.className = 'rev-g'; g.textContent = 'Reseña en Google'; foot.appendChild(g);
+      if (r.cortada) { const l = document.createElement('a'); l.href = allUrl; l.target = '_blank'; l.rel = 'noopener'; l.className = 'rev-more'; l.textContent = 'Leer completa'; foot.appendChild(l); }
+      a.appendChild(foot);
+      track.appendChild(a);
+    });
+    const cards = $$('.rev-card', track);
+    const stepW = () => (cards[0]?.offsetWidth || 320) + parseFloat(getComputedStyle(track).columnGap || 16);
+    const max = () => track.scrollWidth - track.clientWidth;
+    const go = d => {
+      const m = max(); if (m < 8) return;
+      let to = track.scrollLeft + d * stepW();
+      if (d > 0 && track.scrollLeft >= m - 8) to = 0;          // al final vuelve al principio
+      if (d < 0 && track.scrollLeft <= 8) to = m;              // al principio salta al final
+      track.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const upd = () => { const m = max(); bar.style.setProperty('--p', m > 0 ? track.scrollLeft / m : 1); };
+    track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    // avance automático: se pausa al pasar el mouse, al tocar, con el foco o fuera de pantalla
+    let timer = null, hover = false, touched = 0, visible = false;
+    const tick = () => { if (!hover && Date.now() - touched > 8000 && visible && !document.hidden) go(1); };
+    const start = () => { if (!reduce && !timer) timer = setInterval(tick, 5000); };
+    $('#revPrev').onclick = () => { touched = Date.now(); go(-1); };
+    $('#revNext').onclick = () => { touched = Date.now(); go(1); };
+    vp.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    vp.addEventListener('pointerleave', () => { hover = false; });
+    vp.addEventListener('focusin', () => { hover = true; }); vp.addEventListener('focusout', () => { hover = false; });
+    ['touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, () => { touched = Date.now(); }, { passive: true }));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(en => en.forEach(x => { visible = x.isIntersecting; if (visible) { track.classList.add('is-in'); start(); } }), { threshold: 0.25 }).observe(vp);
+    } else { visible = true; track.classList.add('is-in'); start(); }
+  })();
 
   /* ---------- Bloqueo de scroll + trampa de foco ---------- */
   function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
