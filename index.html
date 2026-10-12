@@ -717,7 +717,7 @@ p{ margin:0; }
   display:flex; align-items:center; gap:.6rem; height:56px; padding:0 1.1rem 0 1rem; border-radius:999px;
   background:var(--monte); color:var(--marfil); text-decoration:none; font-weight:600; font-size:.9rem;
   box-shadow:0 14px 34px -12px rgba(14,22,17,.55), inset 0 0 0 1px rgba(230,217,188,.18);
-  transform:translateY(140%); transition:transform .7s var(--ease), background .3s ease;
+  transition:background .3s ease;
 }
 .fab.is-visible{ transform:none; }
 .fab:hover{ background:var(--oliva); }
@@ -866,7 +866,7 @@ p{ margin:0; }
       <img class="hero-logo" data-hero style="--d:.3" src="img/logo/cumelen-logo.png" alt="Complejo Cumelen Federación" width="875" height="410" fetchpriority="high" decoding="async">
       <span class="label" data-hero style="--d:.45">Complejo Cumelén · Zona norte · Federación</span>
       <h1 id="hero-title" data-hero-title>Tu lugar para <em>DESCONECTAR</em>.</h1>
-      <p class="hero-sub" data-hero style="--d:1.35">7 bungalows y una casa para 10 personas, con pileta, quincho y parrillas, a 7 cuadras de las termas y a 12 de las playas y el centro de Federación.</p>
+      <p class="hero-sub" data-hero style="--d:1.35">7 bungalows y una casa para 10 personas, con pileta, quincho y parrillas, a 7 cuadras de las termas, a 12 cuadras de las playas y a 10 cuadras del centro de Federación.</p>
       <div class="hero-actions" data-hero style="--d:1.55">
         <a class="btn btn--light" href="#reservar">Consultar disponibilidad
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -1403,7 +1403,7 @@ Zona Norte • Abierto todo el año • 7 bungalows de dos ambientes
 _Los valores pueden variar según temporada. Consulte por estadías prolongadas y promos fuera de temporada._
 
 *NUESTRO COMPLEJO*
-7 bungalows, ubicados en la privilegiada zona norte, a 7 cuadras del complejo termal y a 12 cuadras de las playas y el centro. Bungalows de dos ambientes.
+7 bungalows, ubicados en la privilegiada zona norte, a 7 cuadras del complejo termal, a 12 cuadras de las playas y a 10 cuadras del centro. Bungalows de dos ambientes.
 
 📍 Ubicación privilegiada:
 → 7 cuadras Termas y Acuático
@@ -1882,7 +1882,6 @@ MEDIA.filter(m => !m.use.includes(':')).forEach(m => PHOTOS[m.use] = { src: full
     header.classList.toggle('is-top', y < heroBottom);
     const menuIsOpen = menu.classList.contains('is-open');
     header.classList.toggle('is-hidden', !menuIsOpen && y > lastY && y > vh * 0.9);
-    fab.classList.toggle('is-visible', y > heroBottom * 0.6);
     lastY = y;
     // capas del hero
     if (y < hero.offsetHeight) heroLayers.forEach(l => l.style.translate = `0 ${(y * parseFloat(l.dataset.depth)).toFixed(1)}px`);
